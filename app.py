@@ -1,4 +1,4 @@
-"""Closr: proposals that close. NO AI inside. Claude writes via MCP; this app stores, hosts, tracks, follows up."""
+"""Unghost: proposals that close. NO AI inside. Claude writes via MCP; this app stores, hosts, tracks, follows up."""
 import os, json, sqlite3, secrets, time, contextvars, html
 from datetime import datetime, timedelta
 from starlette.applications import Starlette
@@ -7,7 +7,7 @@ from starlette.routing import Route, Mount
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
-DB = os.environ.get("CLOSR_DB", "closr.db")
+DB = os.environ.get("UNGHOST_DB", "unghost.db")
 BASE = os.environ.get("BASE_URL", "http://localhost:8000").rstrip("/")
 cur_key = contextvars.ContextVar("cur_key", default=None)
 esc = html.escape

@@ -34,11 +34,11 @@ def row_to_dict(r):
 def need_key():
     k = cur_key.get()
     c = db(); ok = k and c.execute("select 1 from users where key=?", (k,)).fetchone(); c.close()
-    if not ok: raise ValueError("Invalid or missing key. Use the MCP link from your Closr dashboard.")
+    if not ok: raise ValueError("Invalid or missing key. Use the MCP link from your Unghost dashboard.")
     return k
 
 # ---------------- MCP tools ----------------
-mcp = FastMCP("Closr", stateless_http=True, json_response=True,
+mcp = FastMCP("Unghost", stateless_http=True, json_response=True,
               transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
 mcp.settings.streamable_http_path = "/"
 
@@ -118,7 +118,7 @@ def render_body(d):
     return f"<p class=mut>Prepared for {esc(d['client_name'])} · valid until {d['valid_until']}</p><h1>{esc(d['title'])}</h1><p>{esc(d['summary'])}</p>{secs}<h2>Investment</h2><table><tr><th>Item</th><th class=r>Qty</th><th class=r>Price</th><th class=r>Amount</th></tr>{rows}<tr><td colspan=3><b>Total</b></td><td class=r><b>{esc(tot)}</b></td></tr></table>"
 
 async def home(req):
-    return page("Closr", "<h1>Closr</h1><p>Proposals that close themselves. Ask your own Claude to write the proposal. Closr hosts it, tracks when the client reads it, collects the sign-off, and reminds you to follow up.</p><form method=post action=/signup><button class=btn>Create my free account</button></form><p class=mut>No AI runs inside Closr. Your own Claude plan does the writing.</p>")
+    return page("Unghost", "<h1>Unghost</h1><p>Proposals that close themselves. Ask your own Claude to write the proposal. Unghost hosts it, tracks when the client reads it, collects the sign-off, and reminds you to follow up.</p><form method=post action=/signup><button class=btn>Create my free account</button></form><p class=mut>No AI runs inside Unghost. Your own Claude plan does the writing.</p>")
 async def signup(req):
     k = secrets.token_urlsafe(18); c = db(); c.execute("insert into users values(?,?)",(k,time.time())); c.commit(); c.close()
     return RedirectResponse(f"/d/{k}", 303)
@@ -182,7 +182,7 @@ async def public(req):
         body += "<form method=post class=card><b>Ready to go?</b><input name=name placeholder='Type your full name to accept'><input type=hidden name=action value=accept><button class=btn>Accept proposal</button></form>"
     body += "<h2>Questions</h2>" + "".join(f"<div class=card><b>{esc(x['who'])}</b><br>{esc(x['body'])}</div>" for x in cm)
     body += "<form method=post class=card><input type=hidden name=action value=comment><input name=name placeholder='Your name'><textarea name=body placeholder='Ask a question or request a change'></textarea><button class=btn>Send</button></form>"
-    body += "<p class=mut style='text-align:center;margin-top:30px'>Sent with <a href='/'>Closr</a></p>"
+    body += "<p class=mut style='text-align:center;margin-top:30px'>Sent with <a href='/'>Unghost</a></p>"
     return page(d["title"], body)
 
 async def health(req): return JSONResponse({"ok":True})
